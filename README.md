@@ -15,9 +15,9 @@
 5. 数分後、`https://（アカウント名）.github.io/（リポジトリ名）/` で開けるようになる。
 
 ## 公開したあとにすること
-1. faq.html の「お問い合わせフォームを開く」のリンク（`https://docs.google.com/forms/`）を、Google フォームで作ったフォームのアドレスに置き換える。
-2. robots.txt と sitemap.xml の「https://（サイトのアドレス）/」を、5. のアドレスに置き換える。
-3. Google Search Console（無料）に 5. のアドレスを登録し、「サイトマップ」に sitemap.xml を送る。
+1. （済み）faq.html の「お問い合わせフォームを開く」は https://forms.gle/1SWP5tyWXvuwTA8k7 につないである。
+2. （済み）アドレスは https://tachikawa-sys.github.io/toso-kanri/ 。robots.txt・sitemap.xml・各ページの canonical に入れてある。
+3. Google Search Console（無料）にこのアドレスを登録し、「サイトマップ」に sitemap.xml を送る。
 
 ## 直すとき
 - 文を直すときは、GitHub の画面でファイルを開き、鉛筆のボタンで直して「Commit changes」。数分で反映される。
