@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>塗装工事 総合管理システム｜職人配置ボード・見積・工事写真を1つに</title>
+<meta name="description" content="小さな塗装店のための管理アプリ。職人配置ホワイトボード、工程表、見積・外注の見積依頼、発注、工事写真と黒板、完了報告書、請求までをGoogleスプレッドシートで。月額なしの買い切り。スマホでも使えます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="塗装工事 総合管理システム">
+<meta property="og:description" content="職人配置ボード・見積・発注・工事写真・請求を1つに。小さな塗装店のための買い切りの管理アプリ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"塗装工事 総合管理システム","applicationCategory":"BusinessApplication","operatingSystem":"Web（Google スプレッドシート・Google Apps Script）","description":"小さな塗装店のための管理アプリ。職人配置ボード、工程表、見積、外注の見積依頼、発注、工事写真と黒板、完了報告書、請求。","author":{"@type":"Organization","name":"立川システム工房"}}
+</script>
+<style>
+/* トップだけ：触れるボード */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 32px;align-items:end;margin-bottom:18px}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.demo{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:start}
+.pal{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px;display:flex;flex-direction:column;gap:6px;position:sticky;top:70px}
+.pal .h{font-weight:700;font-size:14px}
+.pal .m{cursor:grab;touch-action:none;user-select:none;justify-content:flex-start;font-size:13px;padding:5px 8px}
+.wb{border:2px solid var(--line);border-radius:12px;background:var(--bg);box-shadow:inset 0 0 0 6px light-dark(#f7f8fa,#171b20)}
+.wb table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13px}
+.wb th,.wb td{border:1px solid var(--line);padding:4px;height:44px;vertical-align:top}
+.wb th{background:var(--panel);font-weight:700;height:auto;text-align:center}
+.wb th.w{width:96px;text-align:left}
+.wb td.w{font-weight:700;vertical-align:middle;background:var(--panel)}
+.wb td.w small{display:block;font-weight:400;color:var(--sub);font-size:11px}
+.wb td.cell{cursor:cell}
+.wb td.over{outline:2px dashed var(--blue);outline-offset:-3px;background:light-dark(#eef4ff,#18233a)}
+.wb .m{display:flex;justify-content:space-between;font-size:12px;padding:1px 4px 1px 6px;margin-bottom:2px;overflow:hidden}
+.wb .m span{overflow:hidden;text-overflow:ellipsis}
+.wb .m button{border:0;background:transparent;color:inherit;font-size:13px;cursor:pointer;padding:0 2px;line-height:1}
+.wb .sun{color:var(--red)}
+.dragghost{position:fixed;z-index:50;pointer-events:none;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.ask{position:fixed;z-index:60;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:12px 14px;max-width:300px;font-size:14px}
+.ask .b{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ask button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer}
+.ask button.p{background:var(--blue);color:#fff;border-color:var(--blue)}
+.meter{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:10px;font-size:14px}
+.meter b{font-size:20px}
+.reset{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer;font-size:13px}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.demo{grid-template-columns:minmax(0,1fr)}.pal{position:static;flex-direction:row;flex-wrap:wrap}.pal .h{width:100%}.wb th.w{width:64px}.wb th,.wb td{height:40px;padding:2px}.wb td.w small{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="index.html"><i></i>塗装工事 総合管理システム</a>
+  <nav class="nav" aria-label="サイトの案内">
+    <a href="index.html" aria-current="page">トップ</a><a href="board.html">職人配置ボード</a><a href="estimate.html">見積・発注</a><a href="photo.html">工事写真・黒板</a><a href="alert.html">警告板</a><a href="faq.html">料金・導入・質問</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>壁のホワイトボードを、<br>そのまま画面に。</h1>
+      <p class="lead">小さな塗装店のための管理アプリです。職人の配置、工程、見積、外注、工事写真、請求までを、Google スプレッドシート1つで扱います。下のボードは触れる見本です。左の工事を、職人の日のマスへ動かしてみてください。</p>
+    </div>
+    <div class="acts"><a class="btn" href="faq.html#contact">お問い合わせ</a><a class="btn ghost" href="board.html">ボードの詳しい説明</a></div>
+  </div>
+
+  <div class="demo" id="demo">
+    <div class="pal" id="pal" aria-label="工事の一覧（マスへ動かす）">
+      <div class="h">🧲 工事</div>
+    </div>
+    <div class="wb scroll"><table aria-label="職人配置ボードの見本">
+      <thead><tr id="dh"></tr></thead><tbody id="db"></tbody>
+    </table></div>
+  </div>
+  <div class="meter"><span>入っている配置 <b id="cnt">0</b> 人日</span><span id="msg" class="small">工事をつかんでマスに落とすと入ります。同じ日に2つ目を入れると、入れ替えるかを聞きます。</span><button class="reset" id="reset" type="button">はじめに戻す</button></div>
+  <p class="small">これは動きの見本です（名前・工事は架空）。本物のアプリでは、配置は自動で保存され、スマホの職人さんの画面にも出ます。</p>
+</div></section>
+
+<section class="band tint"><div class="wrap">
+  <h2>社長の頭の中とノートを、1つの画面に</h2>
+  <p>引き合いから入金まで、塗装の仕事の流れに合わせて画面を作りました。必要なものだけ使えます。</p>
+  <div class="grid3">
+    <div class="card"><h3><a href="board.html">職人配置ボード・工程表</a></h3><p>職人×2週間のボード。工事をドラッグで置く。工程表の帯は、余裕日や中断も描けます。天気予報も並びます。</p><a class="more" href="board.html">くわしく →</a></div>
+    <div class="card"><h3><a href="estimate.html">見積・外注の見積依頼・発注</a></h3><p>前の見積やひな形から呼び出して見積書。足場などの外注には見積依頼書をメールで。回答の単価をこれまでと比べられます。</p><a class="more" href="estimate.html">くわしく →</a></div>
+    <div class="card"><h3><a href="photo.html">工事写真・黒板・完了報告書</a></h3><p>スマホで撮ると工事ごとに整理。民間工事向けの黒板付き写真と、お客様に渡す完了報告書も作れます。</p><a class="more" href="photo.html">くわしく →</a></div>
+    <div class="card"><h3><a href="alert.html">警告板</a></h3><p>請求の出し忘れ、発注の遅れ、写真の撮り忘れなど、見落としを工事ごとに1行で。次にすることのボタン付き。</p><a class="more" href="alert.html">くわしく →</a></div>
+    <div class="card"><h3>請求・入金・経理連絡</h3><p>完了した工事から請求書。送付・入金の記録、奥さまなど経理の方への連絡もアプリから。</p><a class="more" href="faq.html">料金・導入 →</a></div>
+    <div class="card"><h3>スマホの職人さん画面</h3><p>今日・明日の現場、住所の地図、仕様、写真の撮影。暗証番号で入り、見せたくない所は権限で隠せます。</p><a class="more" href="photo.html">くわしく →</a></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div>
+    <h2>このような塗装店に向いています</h2>
+    <ul class="check">
+      <li>職人さんが数人〜30人くらい。社長が現場にも出ている</li>
+      <li>配置は壁のホワイトボードかノート。外からは見られない</li>
+      <li>見積・請求はエクセルや手書き。前の見積を探すのに時間がかかる</li>
+      <li>月額の費用がかかるクラウドサービスは避けたい</li>
+    </ul>
+  </div>
+  <div>
+    <h2>しくみ</h2>
+    <ul class="check">
+      <li>会社の Google アカウントのスプレッドシートとして動きます。データは会社の Google ドライブに置かれ、作った者のところには置きません</li>
+      <li>パソコンは大きな画面でボード、スマホは職人さんの画面と写真</li>
+      <li>月額なしの買い切り。会社ごとの違いは「⚙️ 設定」で選べます</li>
+    </ul>
+    <a class="btn ghost" href="faq.html">料金・導入の流れ</a>
+  </div>
+</div></section>
+
+<section class="band tape"><div class="wrap cta">
+  <div><h2 style="margin-bottom:.2em">まずは見本の画面でご説明します</h2><p>見本のデータを入れたアプリを、実際に触っていただけます。</p></div>
+  <a class="btn green" href="faq.html#contact">お問い合わせ</a>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap cols">
+  <span>© 2026 立川システム工房</span><a href="board.html">職人配置ボード</a><a href="estimate.html">見積・発注</a><a href="photo.html">工事写真・黒板</a><a href="alert.html">警告板</a><a href="faq.html">料金・導入・質問</a>
+</div></footer>
+
+<script>
+{
+  const W = [['石井','職長'],['小林','職人'],['斎藤','職人'],['山田','職人'],['吉田','見習い']];
+  const D = ['12/7 月','12/8 火','12/9 水','12/10 木','12/11 金','12/12 土','12/13 日'];
+  const J = [['森田様邸','c1'],['グリーンハイツ','c2'],['中島様邸 屋根','c3'],['ひだまり店舗','c4'],['🔧 加藤様 雨戸','c5']];
+  const START = {'0|0':[0],'0|1':[0],'1|0':[0],'1|1':[0],'2|2':[1],'3|2':[1]};
+  let cells = {};
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const pal = document.getElementById('pal');
+  pal.insertAdjacentHTML('beforeend', J.map((j, i) => '<div class="m ' + j[1] + '" data-j="' + i + '" role="button" aria-label="' + esc(j[0]) + 'をマスへ動かす">' + esc(j[0]) + '</div>').join(''));
+  document.getElementById('dh').innerHTML = '<th class="w">職人</th>' + D.map((d) => '<th class="' + (/日/.test(d) ? 'sun' : '') + '">' + d + '</th>').join('');
+  function draw() {
+    document.getElementById('db').innerHTML = W.map((w, r) => '<tr><td class="w">' + w[0] + '<small>' + w[1] + '</small></td>' + D.map((d, c) =>
+      '<td class="cell" data-k="' + r + '|' + c + '">' + (cells[r + '|' + c] || []).map((j, n) => '<div class="m ' + J[j][1] + '"><span>' + esc(J[j][0]) + '</span><button type="button" data-x="' + r + '|' + c + '|' + n + '" aria-label="外す">×</button></div>').join('') + '</td>').join('') + '</tr>').join('');
+    document.getElementById('cnt').textContent = Object.values(cells).reduce((a, x) => a + x.length, 0);
+  }
+  function reset() { cells = JSON.parse(JSON.stringify(START)); draw(); say('工事をつかんでマスに落とすと入ります。同じ日に2つ目を入れると、入れ替えるかを聞きます。'); }
+  const say = (t) => { document.getElementById('msg').textContent = t; };
+  document.getElementById('reset').onclick = reset;
+  document.getElementById('db').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-x]'); if (!b) return;
+    const [r, c, n] = b.dataset.x.split('|'); cells[r + '|' + c].splice(Number(n), 1); draw(); say('外しました。');
+  });
+  let drag = null, askBox = null;
+  function closeAsk() { if (askBox) { askBox.remove(); askBox = null; } }
+  function put(k, j, x, y) {
+    const now = cells[k] || [];
+    if (now.includes(j)) { say('もう入っています。'); return; }
+    if (!now.length) { cells[k] = [j]; draw(); say(W[k.split('|')[0]][0] + 'さんの ' + D[k.split('|')[1]] + ' に「' + J[j][0] + '」を入れました。'); return; }
+    closeAsk();
+    askBox = document.createElement('div'); askBox.className = 'ask';
+    askBox.innerHTML = '<b>' + W[k.split('|')[0]][0] + 'さんの ' + D[k.split('|')[1]] + '</b> には、もう「' + esc(J[now[0]][0]) + '」が入っています。<div class="b"><button class="p" data-a="r">入れ替える</button><button data-a="b">2つとも（午前・午後）</button><button data-a="n">やめる</button></div>';
+    askBox.style.left = Math.max(8, Math.min(x, innerWidth - 310)) + 'px'; askBox.style.top = Math.max(8, Math.min(y, innerHeight - 140)) + 'px';
+    document.body.appendChild(askBox);
+    askBox.onclick = (e) => {
+      const a = e.target.dataset.a; if (!a) return;
+      if (a === 'r') { cells[k] = [j]; say('入れ替えました。'); }
+      if (a === 'b') { cells[k] = now.concat(j); say('2つ入れました。職人名の右上に「2件」の印が付きます（本物のアプリ）。'); }
+      if (a === 'n') say('やめました。');
+      closeAsk(); draw();
+    };
+  }
+  pal.addEventListener('pointerdown', (e) => {
+    const m = e.target.closest('.m[data-j]'); if (!m) return;
+    e.preventDefault(); closeAsk();
+    const g = m.cloneNode(true); g.classList.add('dragghost'); document.body.appendChild(g);
+    drag = { j: Number(m.dataset.j), g: g };
+    move(e);
+  });
+  function cellAt(x, y) { const el = document.elementFromPoint(x, y); return el && el.closest('td.cell'); }
+  function move(e) {
+    if (!drag) return;
+    drag.g.style.left = (e.clientX + 6) + 'px'; drag.g.style.top = (e.clientY + 6) + 'px';
+    document.querySelectorAll('td.over').forEach((t) => t.classList.remove('over'));
+    const td = cellAt(e.clientX, e.clientY); if (td) td.classList.add('over');
+  }
+  addEventListener('pointermove', move);
+  addEventListener('pointerup', (e) => {
+    if (!drag) return;
+    const d = drag; drag = null; d.g.remove();
+    document.querySelectorAll('td.over').forEach((t) => t.classList.remove('over'));
+    const td = cellAt(e.clientX, e.clientY);
+    if (td) put(td.dataset.k, d.j, e.clientX, e.clientY);
+  });
+  reset();
+}
+</script>
+</body>
+</html>
