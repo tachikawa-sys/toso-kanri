@@ -1,0 +1,84 @@
+/* 塗装工事 総合管理システム 紹介サイト 共通スタイル
+   VOICE 仕事の道具を、塗装店の社長に分かる言葉で
+   IDEA 事務所の壁のホワイトボードとマグネット（そのまま触れる）
+   PICTURE トップは触れるボード（職人×日、工事のマグネットを置く）
+   COLOUR 白いボード、黒に近い墨、マーカーの青 #1f5fd1、養生テープの緑 #2f9e5b、注意の赤 #d93a2b
+   TYPE M PLUS 1（見出し）＋ Zen Kaku Gothic New（本文）
+   LAYOUT 上に題と説明、その下にボードを全幅。スマホは題→ボード→説明 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121519);--panel:light-dark(#f3f5f7,#1b2026);--ink:light-dark(#1b1f24,#e9edf1);--sub:light-dark(#56606b,#a7b1bc);--line:light-dark(#d5dbe1,#323a43);--blue:light-dark(#1f5fd1,#7aa7ff);--green:light-dark(#2f9e5b,#5fcf8b);--red:light-dark(#d93a2b,#ff7b6e);--tape:light-dark(#e9f6ee,#16281e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band.tint{background:var(--panel)}
+.band.tape{background:var(--tape)}
+h1,h2,h3{font-family:"M PLUS 1","Zen Kaku Gothic New",sans-serif;line-height:1.25;letter-spacing:-.01em;margin:0 0 .5em}
+h1{font-size:clamp(28px,4.4vw,46px);font-weight:800}
+h2{font-size:clamp(23px,3vw,32px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+.lead{font-size:clamp(16px,1.6vw,18px);color:var(--sub)}
+.small{font-size:13px;color:var(--sub)}
+/* 上の帯 */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .in{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:10px;padding-left:max(5vw,16px);padding-right:max(5vw,16px);max-width:1280px;margin:0 auto}
+.logo{font-family:"M PLUS 1",sans-serif;font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{display:inline-block;width:22px;height:22px;border-radius:5px;background:linear-gradient(135deg,var(--blue) 0 50%,var(--green) 50%)}
+.nav{display:flex;gap:4px 14px;flex-wrap:wrap;margin-left:auto;font-size:14px}
+.nav a{color:var(--ink);text-decoration:none;padding:4px 2px;border-bottom:2px solid transparent}
+.nav a:hover,.nav a[aria-current=page]{border-bottom-color:var(--blue)}
+.btn{display:inline-block;white-space:nowrap;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;border-radius:8px;padding:11px 20px;border:0;font-size:16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue);padding:9px 18px}
+.btn.green{background:var(--green)}
+/* 段組み */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.band.tint .card{background:var(--bg)}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--blue)}
+.card p{font-size:15px;margin-bottom:.6em}
+.more{font-weight:700;font-size:15px;text-decoration:none}
+ul.check{list-style:none;padding:0;margin:0 0 1em}
+ul.check li{padding-left:1.6em;position:relative;margin:.35em 0}
+ul.check li::before{content:"";position:absolute;left:.2em;top:.55em;width:.75em;height:.4em;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.steps li{counter-increment:s;position:relative;padding:14px 16px 14px 62px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center}
+.scroll{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:15px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+table.t th{background:var(--panel);font-weight:700}
+/* マグネット（工事）の色 */
+.m{display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:2px 8px;font-weight:700;font-size:13px;line-height:1.4;border:1px solid;white-space:nowrap}
+.c1{background:light-dark(#dff3e6,#173a25);border-color:light-dark(#8fd0a8,#2f6d47);color:light-dark(#145c33,#a8e6bf)}
+.c2{background:light-dark(#dde9ff,#1a2b4d);border-color:light-dark(#8fb0f0,#35538f);color:light-dark(#1a4aa8,#b3cbff)}
+.c3{background:light-dark(#fff1c7,#3a3112);border-color:light-dark(#e6c35a,#76642a);color:light-dark(#7a5a00,#f2d98a)}
+.c4{background:light-dark(#ffe1ea,#3d1c26);border-color:light-dark(#f09ab3,#7d3a50);color:light-dark(#9c1f48,#ffb7cb)}
+.c5{background:light-dark(#efe4ff,#2c2140);border-color:light-dark(#bfa1f2,#5d4590);color:light-dark(#5b2aa8,#d6c2ff)}
+/* 小さな画面の絵（機能ページ） */
+.screen{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px;font-size:13px}
+.screen .bar{display:flex;gap:6px;margin-bottom:10px}
+.screen .bar span{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 8px;border-bottom:1px solid var(--line);background:var(--bg)}
+.row:first-of-type{border-radius:6px 6px 0 0}
+.row b{white-space:nowrap}
+.lv{font-weight:700;white-space:nowrap}
+.lv.r{color:var(--red)}.lv.y{color:light-dark(#9a6b00,#f2c14e)}.lv.g{color:var(--green)}
+/* お問い合わせの帯 */
+.cta{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+.cta p{margin:0}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+footer .cols{display:flex;flex-wrap:wrap;gap:10px 28px}
+footer a{color:var(--sub)}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px;background:var(--bg)}
+details summary{font-weight:700;cursor:pointer}
+details p{margin:.6em 0 0}
+@media(max-width:860px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.nav{width:100%;margin-left:0;font-size:13px}table.t{font-size:13px}table.t th,table.t td{padding:6px 5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
