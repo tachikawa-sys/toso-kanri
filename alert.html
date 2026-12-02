@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>警告板｜見落としを工事ごとに1行で｜塗装工事 総合管理システム</title>
-<meta name="description" content="請求の出し忘れ、入金の遅れ、発注・外注の見積依頼の遅れ、工期・ボードの抜け、写真の撮り忘れなど、塗装工事の見落としを工事ごとに表示。次にすることのボタン付き。">
+<title>警告板｜何が抜けてて、どこで直すかが一目で｜塗装工事 総合管理システム</title>
+<meta name="description" content="工事ごとに、見積から入金までのどこで止まっているかと、抜けていることを表示。直し方の道順が書いてあり、押せばその画面が開くので、アプリに慣れていない方でも迷いません。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="警告板｜見落としを工事ごとに1行で｜塗装工事 総合管理システム">
-<meta property="og:description" content="請求の出し忘れ、入金の遅れ、発注・外注の見積依頼の遅れ、工期・ボードの抜け、写真の撮り忘れなど、塗装工事の見落としを工事ごとに表示。次にすることのボタン付き。">
+<meta property="og:title" content="警告板｜何が抜けてて、どこで直すかが一目で｜塗装工事 総合管理システム">
+<meta property="og:description" content="工事ごとに、見積から入金までのどこで止まっているかと、抜けていることを表示。直し方の道順が書いてあり、押せばその画面が開くので、アプリに慣れていない方でも迷いません。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://tachikawa-sys.github.io/toso-kanri/alert.html">
+<meta property="og:url" content="https://tachikawa-sys.github.io/toso-kanri/alert.html">
 </head>
 <body>
 <header class="top"><div class="in">
@@ -19,29 +21,66 @@
   <nav class="nav" aria-label="サイトの案内"><a href="index.html">トップ</a><a href="board.html">職人配置ボード</a><a href="estimate.html">見積・発注</a><a href="photo.html">工事写真・黒板</a><a href="alert.html" aria-current="page">警告板</a><a href="faq.html">料金・導入・質問</a></nav>
 </div></header>
 <main>
-<section class="band"><div class="wrap grid2">
-<div>
-<h1>警告板：見落としを工事ごとに1行で</h1>
-<p class="lead">アプリに入っている工事・配置・発注・請求のデータから、「次にすること」と「見落とし」を工事ごとに並べます。押すと、その画面が開きます。</p>
-<ul class="check">
-<li>受注前：期日の過ぎた次にすること、見積の納期とお客様の希望納期のずれ、外注の回答待ち</li>
-<li>工事中：工期の帯がない、ボードに職人がいない、発注が済んでいない、写真が足りない</li>
-<li>完了後：請求書を出していない、送っていない、入金の期限を過ぎた、完了報告書がない</li>
-<li>ほかの人やスマホが入力しても、1分以内に自動で読み直します</li>
-</ul>
-</div>
-<div class="screen" aria-label="警告板の見本">
-<div class="bar"><span></span><span></span><span></span></div>
-<div class="row"><b>山田様邸</b><span class="lv r">🔴 請求書を出していません（完了 11/28）</span></div>
-<div class="row"><b>中島様邸 屋根</b><span class="lv y">🟡 足場の発注がまだです（着工 12/9）</span></div>
-<div class="row"><b>グリーンハイツ</b><span class="lv y">🟡 施工中の写真がまだです</span></div>
-<div class="row"><b>ひだまり店舗</b><span class="lv g">🟢 予定どおり</span></div>
-<p class="small" style="margin:.6em 0 0">見本です。名前は架空です。</p>
+<section class="band"><div class="wrap">
+<h1>警告板：「何が抜けてる？」「どこで直す？」が、ひと目で分かる</h1>
+<p class="lead" style="max-width:none">工事ごとに1行。<b>見積 → 受注 → 工事 → 完了 → 請求 → 送付 → 入金</b>のどこまで来ているかが青で光り、そこで抜けていることが赤・黄で出ます。しかも、<b>直し方の道順まで書いてあって、押せばその画面に飛べます。</b>アプリに慣れていない方でも、迷わず片づけられます。</p>
+<div data-alert-demo></div>
+<p class="small">本物の警告板と同じ並び・同じ言葉で作った見本です（名前・番号は架空）。</p>
+</div></section>
+
+<section class="band tape"><div class="wrap">
+<h2>直し方まで、ちゃんと書いてあります</h2>
+<p style="max-width:none">「警告は出るけど、どこを触ればいいか分からない」――そうならないように、1つの警告に3つのことが書いてあります。</p>
+<div class="anat">
+  <div class="anat-row">
+    <span class="anat-ic">🔴</span><span class="anat-tx">請求書を出していません（完了から 14日を過ぎています）</span>
+    <span class="anat-go">→ 🧾 請求 → 請求待ち → 請求書を作る</span>
+  </div>
+  <div class="grid3 anat-keys">
+    <div class="card"><b class="num">1</b><h3>何が起きてる？</h3><p>色で急ぎ具合が分かります。赤は「もう遅れてる・すぐやって」、黄は「そろそろ」。</p></div>
+    <div class="card"><b class="num">2</b><h3>どこで直す？</h3><p>「請求 → 請求待ち → 請求書を作る」のように、画面の名前を順番に書いてあります。道順なので、覚えなくて大丈夫です。</p></div>
+    <div class="card"><b class="num">3</b><h3>押せば、そこへ</h3><p>そのボタンを押すと、直す画面がそのまま開きます。済ませれば、警告は自然に消えます。</p></div>
+  </div>
 </div>
 </div></section>
+
 <section class="band tint"><div class="wrap">
-<h2>使うときの注意</h2>
-<p>警告板は、アプリに入っているデータだけで判断します。アプリに入れていないこと（電話で済ませた約束など）は出ません。逆に、入力を忘れていると、済んでいることでも警告が出ます。警告が出たら、まず入力が足りないのかを確かめてください。</p>
+<h2>青い帯を見れば、どこで止まってるかが分かる</h2>
+<p style="max-width:none">濃い青が「いまここ」、薄い青が「もう済んだ所」です。たとえば「完了」が青で赤い警告が出ていたら、工事は終わったのに請求で止まっている、ということ。どこで詰まっているかが、表をざっと見るだけで分かります。</p>
+<div class="stage-key">
+<div class="card"><div class="steps-mini"><span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div><h3>見積・受注のころ</h3>
+<ul class="check"><li>次にすることの期日が過ぎてる</li><li>外注の見積の返事がまだ・依頼書を送っていない</li><li>工期が決まっていない</li><li>もうすぐ着工なのに、ボードに職人がいない</li><li>外注・材料の発注がまだ</li></ul></div>
+<div class="card"><div class="steps-mini"><span></span><span></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div><h3>工事中・完了のころ</h3>
+<ul class="check"><li>施工前・施工中・施工後の写真がまだ</li><li>工期が過ぎたのに「完了」になっていない</li><li>小工事の作業日・金額が入っていない</li><li>完了報告書を送っていない</li></ul></div>
+<div class="card"><div class="steps-mini"><span></span><span></span><span></span><span></span><span class="on"></span><span class="on"></span><span class="on"></span></div><h3>請求・入金のころ</h3>
+<ul class="check"><li>終わったのに請求書を出していない</li><li>請求書を作ったのに送っていない</li><li>入金の期限が過ぎた・一部しか入っていない</li><li>外注さん・材料屋さんへの支払いがまだ</li></ul></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+<div>
+<h2>毎日の使い方は、これだけ</h2>
+<ol class="steps">
+<li><b>朝いちばんに、警告板を開く</b><br>初めは「要操作だけ（赤・黄）」が出ます。赤が上です。</li>
+<li><b>上から順に「→」を押す</b><br>請求書を作る、発注を作る、職人をボードに入れる…その画面がすぐ開きます。</li>
+<li><b>済ませたら、勝手に消える</b><br>事務の人やスマホから入力しても、1分以内に自動で読み直します。</li>
+</ol>
+</div>
+<div>
+<h2>色の意味</h2>
+<div class="scroll"><table class="t">
+<tr><th style="white-space:nowrap">🔴 赤</th><td>もう遅れてる、または作業の日がすぐそこ。今日やりましょう</td></tr>
+<tr><th style="white-space:nowrap">🟡 黄</th><td>まだ間に合うけど、そろそろ</td></tr>
+<tr><th style="white-space:nowrap">⚪ 待ち</th><td>こちらは何もしなくてOK（入金待ち・返事待ちなど）</td></tr>
+<tr><th style="white-space:nowrap">✅ 問題なし</th><td>予定どおり</td></tr>
+</table></div>
+<p class="small">普通の工事と小工事を分けて見ることもできます。</p>
+</div>
+</div></section>
+
+<section class="band tint"><div class="wrap">
+<h2>ひとつだけ、覚えておいてほしいこと</h2>
+<p style="max-width:none">警告板は、アプリに入っている記録を見て判断しています。なので、電話で済ませた約束のようにアプリに入れていないことは出てきません。逆に、入れ忘れや押し間違い（送っていないのに「送付済み」にした、など）があると、済んでいるのに警告が出たり、出るはずの警告が出なかったりします。警告が出たら、まず「入れ忘れかな？」と確かめてください。<br>なお、経理への連絡・給料の締め・資金繰り・人手の足りない日・原価の赤字は、警告板には出ません（それぞれの画面で見ます）。</p>
 </div></section>
 <section class="band tape"><div class="wrap cta">
   <div><h2 style="margin-bottom:.2em">見本の画面でご説明します</h2><p>見本のデータを入れたアプリを、実際に触っていただけます。</p></div>
@@ -49,5 +88,6 @@
 </div></section>
 </main>
 <footer class="band"><div class="wrap cols"><span>© 2026 立川システム工房</span><a href="board.html">職人配置ボード</a><a href="estimate.html">見積・発注</a><a href="photo.html">工事写真・黒板</a><a href="alert.html">警告板</a><a href="faq.html">料金・導入・質問</a></div></footer>
+<script src="alert-demo.js"></script>
 </body>
 </html>
