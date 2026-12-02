@@ -33,7 +33,7 @@
 .wb table{border-collapse:collapse;width:100%;min-width:760px;table-layout:fixed;font-size:14px}
 .wb th,.wb td{border:1px solid var(--line);padding:4px 5px;vertical-align:top}
 .wb thead th{background:var(--panel);font-weight:700;text-align:center;padding:7px 4px;font-size:14px}
-.wb th.w{width:150px;text-align:left}
+.wb th.w{width:240px;text-align:left}
 .wb .sun{color:var(--red)}
 .wb td.w{font-weight:700;vertical-align:middle;background:var(--panel);position:sticky;left:0;z-index:2}
 .wb td.w small{display:block;font-weight:400;color:var(--sub);font-size:12px}
@@ -47,24 +47,32 @@
 .flash{animation:fl 1.2s ease-out}
 @keyframes fl{0%{background-color:rgba(255,200,0,.4)}100%{background-color:rgba(255,200,0,0)}}
 /* 工程表の部分 */
+.order{font-size:13px;margin:0;max-width:none;padding:6px 12px;background:var(--panel);border:1px solid var(--line);border-top:0;border-bottom:0;color:var(--sub)}
+.wb tr.gh2 th,.wb tr.bh th{background:var(--panel);font-weight:700;text-align:center;padding:6px 4px;font-size:13px}
+.wb tr.bh th{font-size:14px;border-top:3px solid var(--line)}
+.wb tr.bh th small{display:block;font-weight:400;font-size:12px;color:var(--sub)}
+.wb td.ow{background:light-dark(#f6f0ff,#221b30);font-weight:700;font-size:13px;vertical-align:middle;position:sticky;left:0;z-index:2}
+.wb td.oc{height:auto;padding:3px}
+.oc .card2{border:1px solid var(--line);border-radius:6px;background:var(--panel);font-size:12px;line-height:1.35;padding:3px 6px;margin-bottom:3px}
 .wb tr.gh th{background:light-dark(#e8eef7,#1d2633);text-align:left;font-size:15px;padding:8px 10px}
 .wb tr.gh th span{font-weight:400;font-size:13px;color:var(--sub);margin-left:10px}
-.wb td.gn{background:var(--panel);position:sticky;left:0;z-index:2;vertical-align:middle;font-size:13px;line-height:1.35}
+.wb td.gn{background:var(--panel);position:sticky;left:0;z-index:2;vertical-align:middle;font-size:13px;line-height:1.3;padding:3px 5px}
+.wb td.gn .gl{display:flex;align-items:center;gap:4px;white-space:nowrap}
 .wb td.gn .nm{font-weight:700;cursor:grab;touch-action:none;user-select:none;display:inline-block;border-radius:5px;padding:0 5px}
-.wb td.gn small{display:block;color:var(--sub);font-size:11px}
-.wb td.gn button{margin-top:3px;font-size:12px;border:1px solid var(--blue);color:var(--blue);background:var(--bg);border-radius:5px;padding:2px 7px;cursor:pointer}
-.wb td.gc{height:56px;position:relative;padding:0;cursor:crosshair;touch-action:none}
+.wb td.gn small{color:var(--sub);font-size:11px}
+.wb td.gn button{margin-left:auto;font-size:11px;border:1px solid var(--blue);color:var(--blue);background:var(--bg);border-radius:5px;padding:2px 7px;cursor:pointer}
+.wb td.gc{height:38px;position:relative;padding:0;cursor:crosshair;touch-action:none}
 .wb td.gc.sel{background:light-dark(#dbe7ff,#1e2d4a)}
-.gbar{position:absolute;left:0;right:0;top:12px;height:16px;background:var(--green);font-size:11px;color:#fff;font-weight:700;padding-left:4px;line-height:16px;white-space:nowrap}
+.gbar{position:absolute;left:0;right:0;top:11px;height:15px;background:var(--green);font-size:11px;color:#fff;font-weight:700;padding-left:4px;line-height:16px;white-space:nowrap}
 .gbar.buf{background:repeating-linear-gradient(135deg,light-dark(#f2a7b8,#7d3a50) 0 4px,transparent 4px 8px);border:1px solid light-dark(#e58aa0,#9c4a63)}
 .gbar.rest{background:light-dark(#bfe6cb,#2b4a36)}
 .gbar.first{left:3px;border-top-left-radius:4px;border-bottom-left-radius:4px}
 .gbar.last{right:3px;border-top-right-radius:4px;border-bottom-right-radius:4px}
-.gas{position:absolute;left:3px;right:3px;bottom:5px;height:5px;background:var(--blue);border-radius:2px}
+.gas{position:absolute;left:3px;right:3px;bottom:4px;height:4px;background:var(--blue);border-radius:2px}
 .gas i{position:absolute;right:0;top:-13px;font-style:normal;font-size:10px;color:var(--blue);font-weight:700}
-.gmiss{position:absolute;left:3px;right:3px;bottom:6px;border-bottom:3px dotted #f08c00}
-.gord{position:absolute;left:0;right:0;top:2px;height:3px;background:#8b5cf6;font-size:10px;line-height:1;color:light-dark(#6d28d9,#c4b5fd)}
-.gord b{position:absolute;left:4px;top:3px;font-weight:700;white-space:nowrap}
+.gmiss{position:absolute;left:3px;right:3px;bottom:4px;border-bottom:3px dotted #f08c00}
+.gord{position:absolute;left:0;right:0;top:2px;height:3px;background:#8b5cf6}
+.gord.mat{background:#d97706}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--sub);margin:8px 0 0}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{display:inline-block;width:22px;height:8px;border-radius:2px}
@@ -87,7 +95,7 @@
 .sp-only{display:none}
 @media(max-width:700px){.sp-only{display:block}}
 @media(max-width:860px){.tries{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.hero .acts{justify-content:flex-start}.wb th.w{width:110px}}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.hero .acts{justify-content:flex-start}.wb th.w{width:200px}}
 </style>
 </head>
 <body>
@@ -109,38 +117,47 @@
   </div>
 
   <ol class="tries" aria-label="試してみること">
-    <li data-n="1"><b>工事をボードに置く</b>上の工事をつかんで、職人の日のマスへ落とします。</li>
-    <li data-n="2"><b>工程表から職人を入れる</b>工程表の「中島様邸 屋根」の「職人を入れる」を押し、職人を選びます。</li>
-    <li data-n="3"><b>工程表の線を見る</b>ボードに人がいる日は青い線、予定なのに誰もいない日はオレンジの点線になります。</li>
+    <li data-n="1"><b>工程表に工期を引く</b>受注した「ひだまり店舗」の行の上を、着工の日から終わりの日までドラッグします。</li>
+    <li data-n="2"><b>外注を発注する</b>「ひだまり店舗」の「発注」を押すと、足場の架設・解体の日が「外注・納品」の行に出ます。</li>
+    <li data-n="3"><b>職人を入れて、ボードで直す</b>「職人を入れる」で職人を選ぶと、工期の日にまとめて入ります。最後にボードで工事をドラッグして微修正します。</li>
   </ol>
 
   <p class="small sp-only">スマホでは、ボードを横にずらして見られます。パソコンの大きな画面の方が見やすくなります。</p>
   <div id="demo">
     <div class="pal" id="pal" aria-label="工事の一覧（マスへ動かす）"><span class="h">🧲 工事（つかんでボードへ）</span></div>
+    <p class="order">上から <b>📊 工程表</b> → <b>🧰 外注・納品</b> → <b>職人のボード</b> の順に、同じ日付の列で並びます（本物のアプリと同じ並びです）。工程表の行の上をドラッグすると帯を引けます。</p>
     <div class="wb"><table aria-label="職人配置ボードと工程表の見本">
-      <thead><tr id="dh"></tr></thead>
-      <tbody id="db"></tbody>
-      <tbody><tr class="gh"><th colspan="8">📅 工程表<span>同じ日付で、ボードのすぐ下に並びます。行の上をドラッグすると帯を引けます</span></th></tr></tbody>
+      <thead><tr class="gh2" id="gh"></tr></thead>
       <tbody id="dg"></tbody>
+      <tbody><tr class="bh" id="dh"></tr></tbody>
+      <tbody id="do"></tbody>
+      <tbody id="db"></tbody>
     </table></div>
     <div class="legend" aria-label="工程表の見方">
       <span><i style="background:var(--green)"></i>作業期間</span>
       <span><i style="background:repeating-linear-gradient(135deg,#f2a7b8 0 3px,transparent 3px 6px);border:1px solid #e58aa0"></i>余裕期間</span>
-      <span><i style="background:var(--blue);height:5px"></i>ボードに職人がいる日（人数）</span>
+      <span><i style="background:var(--blue);height:4px"></i>ボードに職人がいる日（マウスを当てると人数）</span>
       <span><i style="border-bottom:3px dotted #f08c00;height:0"></i>予定の作業日なのに、ボードに誰もいない日</span>
-      <span><i style="background:#8b5cf6;height:3px"></i>外注の作業日</span>
+      <span><i style="background:#8b5cf6;height:3px"></i>外注の作業日</span><span><i style="background:#d97706;height:3px"></i>材料の納品日</span>
     </div>
   </div>
   <div class="meter"><span>入っている配置 <b id="cnt">0</b> 人日</span><span id="msg"></span><button class="reset" id="reset" type="button">はじめに戻す</button></div>
-  <p class="small">これは動きの見本です（名前・工事は架空）。本物のアプリでは、配置は自動で保存され、スマホの職人さんの画面にも出ます。ボードは2週間分、工程表は契約納期・中断・材料の納品日も描けます。</p>
+  <p class="small">②と③は逆の順番でもかまいません。これは動きの見本です（名前・工事は架空）。本物のアプリでは、工期と「職人を入れる」（工期をボードに反映）は工事の仕様パネルから、発注は見積依頼→見積→発注の順に行います。本物のアプリでは、配置は自動で保存され、スマホの職人さんの画面にも出ます。ボードは2週間分、工程表は契約納期・中断・材料の納品日も描けます。</p>
 </div></section>
 
 <section class="band tape"><div class="wrap">
+  <h2>受注してから、ボードができるまで</h2>
+  <ol class="steps" style="margin-bottom:28px">
+    <li><b>受注すると、工程表に工事が出る</b><br>引き合いを「受注」にすると、その工事が工程表の行に出ます。まず工事の仕様パネルから、工期（着工・終わり・余裕日）を決めます。</li>
+    <li><b>外注があれば、見積を取って発注する</b><br>足場などの外注は、見積依頼 → 見積の比較 → 発注の順に進めます。発注すると、作業の日（足場は架設と解体の日）がボードの「外注・納品」の行と工程表に出ます。</li>
+    <li><b>職人を入れて、ボードで仕上げる</b><br>仕様パネルの「工期をボードに反映」で、工程表に決めた日付に職人をまとめて入れます。最後にボードで職人の配置を微修正して完成です。</li>
+  </ol>
+  <p class="small" style="margin-top:-16px">2と3は、逆の順番でもかまいません。</p>
   <h2>ボードと工程表がつながっていると、何がよいか</h2>
   <p>壁のホワイトボードと工程表の紙が別々だと、「工程表では明日から着工なのに、誰も入れていなかった」ということが起きます。このアプリでは、2つが同じ画面で、次のようにつながっています。</p>
   <div class="grid2 link4">
-    <div class="card"><span class="tag auto">自動</span><h3>人の入れ忘れが、線で見える</h3><p>工程表の帯の下に、ボードに職人がいる日は青い線と人数、予定の作業日なのに誰もいない日はオレンジの点線が出ます。ボードを直すと、すぐに線も変わります。</p></div>
-    <div class="card"><span class="tag btn1">ボタン1つ</span><h3>工期の帯から、職人をまとめて入れる</h3><p>工程表で帯を引いたら、「工期をボードに反映」で職人を選ぶだけで、期間中の作業日に入ります。休みの曜日・祝日は飛ばします。</p></div>
+    <div class="card"><span class="tag auto">自動</span><h3>人の入れ忘れが、線で見える</h3><p>ボードの上に工程表が並び、帯の下に、ボードに職人がいる日は青い線（マウスを当てると人数）、予定の作業日なのに誰もいない日はオレンジの点線が出ます。ボードを直すと、すぐに線も変わります。</p></div>
+    <div class="card"><span class="tag btn1">ボタン1つ</span><h3>工期の帯から、職人をまとめて入れる</h3><p>工程表に工期を決めたら、仕様パネルの「工期をボードに反映」で職人を選ぶだけで、期間中の作業日に入ります。休みの曜日・祝日は飛ばします。</p></div>
     <div class="card"><span class="tag btn1">ボタン1つ</span><h3>ボードで動かしたら、帯も直せる</h3><p>工事の開始日をずらすと、配置がまとめて動き、「工程表にも反映しますか？」と聞きます。押すと、帯がボードの最初の日〜最後の日に合わせて引き直されます。</p></div>
     <div class="card"><span class="tag auto">自動</span><h3>警告板・原価・スマホにもつながる</h3><p>着工が近いのにボードに職人がいない工事は、警告板に出ます。完了のときは、ボードの配置から延べ人工を数え、原価の人件費・粗利に使います。職人さんのスマホには、ボードの今日・明日の現場が出ます。</p></div>
   </div>
@@ -150,7 +167,7 @@
   <h2>社長の頭の中とノートを、1つの画面に</h2>
   <p>引き合いから入金まで、塗装の仕事の流れに合わせて画面を作りました。必要なものだけ使えます。</p>
   <div class="grid3">
-    <div class="card"><h3><a href="board.html">職人配置ボード・工程表</a></h3><p>職人×2週間のボード。工事をドラッグで置く。すぐ下の工程表とつながっていて、人の入れ忘れが線で分かります。天気予報も並びます。</p><a class="more" href="board.html">くわしく →</a></div>
+    <div class="card"><h3><a href="board.html">職人配置ボード・工程表</a></h3><p>職人×2週間のボード。工事をドラッグで置く。すぐ上の工程表とつながっていて、人の入れ忘れが線で分かります。天気予報も並びます。</p><a class="more" href="board.html">くわしく →</a></div>
     <div class="card"><h3><a href="estimate.html">見積・外注の見積依頼・発注</a></h3><p>前の見積やひな形から呼び出して見積書。足場などの外注には見積依頼書をメールで。回答の単価をこれまでと比べられます。</p><a class="more" href="estimate.html">くわしく →</a></div>
     <div class="card"><h3><a href="photo.html">工事写真・黒板・完了報告書</a></h3><p>スマホで撮ると工事ごとに整理。民間工事向けの黒板付き写真と、お客様に渡す完了報告書も作れます。</p><a class="more" href="photo.html">くわしく →</a></div>
     <div class="card"><h3><a href="alert.html">警告板</a></h3><p>請求の出し忘れ、発注の遅れ、写真の撮り忘れなど、見落としを工事ごとに1行で。次にすることのボタン付き。</p><a class="more" href="alert.html">くわしく →</a></div>
@@ -199,13 +216,19 @@
   const G = [0, 1, 2, 3]; // 工程表に出す工事（小工事は出さない）
   const START_CELLS = {'0|0':[0],'0|1':[0],'0|2':[0],'1|0':[0],'1|1':[0],'1|2':[0],'2|1':[1],'2|2':[1],'3|1':[1],'3|2':[1]};
   const START_PLAN = {0:{s:0,e:2,buf:1},1:{s:1,e:5,buf:1},2:{s:3,e:5,buf:1}};
-  const ORD = {1:{d:0,t:'🧰足場 架設'}};
+  const START_ORD = {0:[{d:0,t:'📦 塗料 納品',mat:1}],1:[{d:0,t:'🧰 架設 足場'}],2:[{d:3,t:'📦 塗料 納品',mat:1}]};
+  let ORD = {};
   let cells = {}, plan = {}, flashK = {};
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const $ = (id) => document.getElementById(id);
   const pal = $('pal');
   pal.insertAdjacentHTML('beforeend', J.map((j, i) => '<span class="m ' + j[1] + '" data-j="' + i + '" role="button" aria-label="' + esc(j[0]) + 'をマスへ動かす">' + esc(j[0]) + '</span>').join(''));
-  $('dh').innerHTML = '<th class="w">職人</th>' + D.map((d, c) => '<th class="' + (c === SUN ? 'sun' : '') + '">' + d + '</th>').join('');
+  const WX = ['☀ 晴れ','☁ くもり','☀ 晴れ','🌂 雨注意','☀ 晴れ','☁ くもり','☀ 晴れ'];
+  $('gh').innerHTML = '<th class="w">案件</th>' + D.map((d, c) => '<th class="' + (c === SUN ? 'sun' : '') + '">' + d + '</th>').join('');
+  $('dh').innerHTML = '<th class="w">職人名 / 役職</th>' + D.map((d, c) => '<th class="' + (c === SUN ? 'sun' : '') + '">' + d + '<small>' + WX[c] + '</small></th>').join('');
+  function drawOrd() {
+    $('do').innerHTML = '<tr><td class="ow">🧰 外注・📦 納品</td>' + D.map((d, c) => '<td class="oc">' + Object.keys(ORD).map((j) => ORD[j].filter((o) => o.d === c).map((o) => '<div class="card2' + (flashK['o' + j + c] ? ' flash' : '') + '">' + o.t + '<br><span class="small">' + esc(J[j][0]) + '</span></div>').join('')).join('') + '</td>').join('') + '</tr>';
+  }
   const nOn = (j, c) => W.reduce((a, w, r) => a + ((cells[r + '|' + c] || []).includes(j) ? 1 : 0), 0);
   function drawBoard() {
     $('db').innerHTML = W.map((w, r) => '<tr><td class="w">' + w[0] + '<small>' + w[1] + '</small></td>' + D.map((d, c) => {
@@ -219,8 +242,8 @@
     $('dg').innerHTML = G.map((j) => {
       const p = plan[j];
       const sub = p ? D[p.s].split(' ')[0] + '〜' + D[Math.min(6, p.e + p.buf)].split(' ')[0] : '帯なし';
-      let row = '<tr><td class="gn"><span class="nm ' + J[j][1] + '" data-gj="' + j + '" title="つかんでボードのマスへ動かせます">' + esc(J[j][0]) + '</span><small>' + sub + '</small>' +
-        (p ? '<button type="button" data-in="' + j + '">職人を入れる</button>' : '') + '</td>';
+      let row = '<tr><td class="gn"><div class="gl"><span class="nm ' + J[j][1] + '" data-gj="' + j + '" title="' + esc(J[j][0]) + '（' + sub + '）　つかんでボードのマスへ動かせます">' + esc(J[j][0]) + '</span>' +
+        (p && !(ORD[j] || []).length ? '<button type="button" data-od="' + j + '">発注</button>' : '') + (p ? '<button type="button" data-in="' + j + '">職人を入れる</button>' : '') + '</div></td>';
       D.forEach((d, c) => {
         let inner = '';
         const n = nOn(j, c);
@@ -235,16 +258,16 @@
           }
           if (!n && work && c !== SUN) inner += '<span class="gmiss" title="予定の作業日ですが、ボードに職人がいません"></span>';
         }
-        if (n) inner += '<span class="gas" title="ボード：' + n + '人"><i>' + n + '人</i></span>';
-        if (ORD[j] && ORD[j].d === c) inner += '<span class="gord"><b>' + ORD[j].t + '</b></span>';
+        if (n) inner += '<span class="gas" title="ボード：' + n + '人"></span>';
+        (ORD[j] || []).filter((o) => o.d === c).slice(0, 1).forEach((o) => { inner += '<span class="gord' + (o.mat ? ' mat' : '') + '" title="' + o.t + '"></span>'; });
         row += '<td class="gc" data-gj="' + j + '" data-c="' + c + '">' + inner + '</td>';
       });
       return row + '</tr>';
     }).join('');
   }
-  function draw() { drawBoard(); drawGantt(); flashK = {}; }
+  function draw() { drawBoard(); drawOrd(); drawGantt(); flashK = {}; }
   const say = (t, sug) => { $('msg').innerHTML = sug ? '<span class="sug">' + esc(t) + '<button type="button" id="sync">工程表に反映</button></span>' : esc(t); if (sug) $('sync').onclick = sug; };
-  function reset() { cells = JSON.parse(JSON.stringify(START_CELLS)); plan = JSON.parse(JSON.stringify(START_PLAN)); closeAsk(); draw(); say('グリーンハイツの土曜・月曜と、中島様邸 屋根には、まだ誰も入っていません（工程表のオレンジの点線）。'); }
+  function reset() { cells = JSON.parse(JSON.stringify(START_CELLS)); plan = JSON.parse(JSON.stringify(START_PLAN)); ORD = JSON.parse(JSON.stringify(START_ORD)); closeAsk(); draw(); say('「ひだまり店舗」はまだ工期が決まっていません。①の工程表に工期を引くところから試してください。'); }
   $('reset').onclick = reset;
   // ボードの配置が帯の外にはみ出したら、工程表の帯を合わせるか聞く（本物のアプリと同じ流れ）
   function checkSync(j) {
@@ -263,8 +286,10 @@
     const b = e.target.closest('[data-x]'); if (!b) return;
     const [r, c, n] = b.dataset.x.split('|'); const k = r + '|' + c;
     const j = cells[k][Number(n)]; cells[k].splice(Number(n), 1); draw();
-    say(G.includes(j) && plan[j] && Number(c) >= plan[j].s && Number(c) <= plan[j].e && Number(c) !== SUN && !nOn(j, Number(c)) ? '外しました。工程表のその日に、オレンジの点線（誰もいない日）が出ました。' : '外しました。');
+    say(G.includes(j) && plan[j] && Number(c) >= plan[j].s && Number(c) <= plan[j].e && Number(c) !== SUN && !nOn(j, Number(c)) ? '外しました。上の工程表のその日に、オレンジの点線（誰もいない日）が出ました。' : '外しました。');
   });
+  // 工期の中に、ほかの工事が1日も入っていない職人（最初にチェックを付けておく）
+  const free = (r, p) => { for (let c = p.s; c <= Math.min(6, p.e + p.buf); c++) if ((cells[r + '|' + c] || []).length) return false; return true; };
   let askBox = null;
   function closeAsk() { if (askBox) { askBox.remove(); askBox = null; } }
   function place(x, y, html) {
@@ -277,7 +302,7 @@
     const [r, c] = k.split('|').map(Number);
     const done = (t) => { flashK[k] = 1; draw(); if (!checkSync(j)) say(t); };
     if (now.includes(j)) { say('もう入っています。'); return; }
-    if (!now.length) { cells[k] = [j]; done(W[r][0] + 'さんの ' + D[c] + ' に「' + J[j][0] + '」を入れました。' + (G.includes(j) ? '工程表のその日に青い線が付きます。' : '')); return; }
+    if (!now.length) { cells[k] = [j]; done(W[r][0] + 'さんの ' + D[c] + ' に「' + J[j][0] + '」を入れました。' + (G.includes(j) ? '上の工程表のその日に青い線が付きます。' : '')); return; }
     const box = place(x, y, '<b>' + W[r][0] + 'さんの ' + D[c] + '</b> には、もう「' + esc(J[now[0]][0]) + '」が入っています。<div class="b"><button class="p" data-a="r">入れ替える</button><button data-a="b">2つとも（午前・午後）</button><button data-a="n">やめる</button></div>');
     box.onclick = (e) => {
       const a = e.target.dataset.a; if (!a) return;
@@ -289,10 +314,20 @@
   }
   // 工程表の「職人を入れる」＝本物のアプリの「工期をボードに反映」
   $('dg').addEventListener('click', (e) => {
+    const od = e.target.closest('[data-od]');
+    if (od) {
+      const j = Number(od.dataset.od), p = plan[j], add = [];
+      if (p.s - 1 >= 0) add.push({ d: p.s - 1, t: '🧰 架設 足場' });
+      if (p.e + 1 <= 6) add.push({ d: p.e + 1, t: '🧰 解体 足場' });
+      ORD[j] = (ORD[j] || []).concat(add.length ? add : [{ d: p.s, t: '🧰 架設 足場' }]);
+      ORD[j].forEach((o) => { flashK['o' + j + o.d] = 1; });
+      draw(); say('「' + J[j][0] + '」の足場を発注しました（見本）。架設は着工の前の日、解体は作業が終わった次の日として、「外注・納品」の行と工程表の帯の上（紫の線）に出ました。');
+      return;
+    }
     const b = e.target.closest('[data-in]'); if (!b) return;
     const j = Number(b.dataset.in), p = plan[j], rc = b.getBoundingClientRect();
     const box = place(rc.left, rc.bottom + 6, '<b>「' + esc(J[j][0]) + '」</b>の工期（' + D[p.s] + '〜' + D[Math.min(6, p.e + p.buf)] + '）に入れる職人を選んでください。日曜は飛ばします。<div>' +
-      W.map((w, r) => '<label><input type="checkbox" value="' + r + '"' + (r === 3 || r === 4 ? ' checked' : '') + '>' + w[0] + '</label>').join('') + '</div><div class="b"><button class="p" data-a="go">ボードに入れる</button><button data-a="n">やめる</button></div>');
+      W.map((w, r) => '<label><input type="checkbox" value="' + r + '"' + (free(r, p) ? ' checked' : '') + '>' + w[0] + '</label>').join('') + '</div><div class="b"><button class="p" data-a="go">ボードに入れる</button><button data-a="n">やめる</button></div>');
     box.onclick = (ev) => {
       const a = ev.target.dataset.a; if (!a) return;
       if (a === 'n') { closeAsk(); return; }
@@ -338,7 +373,7 @@
       const s = gsel; gsel = null; markSel();
       const lo = Math.min(s.a, s.z), hi = Math.max(s.a, s.z), len = hi - lo + 1;
       plan[s.j] = { s: lo, e: len >= 3 ? hi - 1 : hi, buf: len >= 3 ? 1 : 0 };
-      draw(); say('「' + J[s.j][0] + '」の帯を引きました' + (len >= 3 ? '（後ろの1日は余裕期間）' : '') + '。「職人を入れる」でボードに入れられます。');
+      draw(); say('「' + J[s.j][0] + '」の帯を引きました' + (len >= 3 ? '（後ろの1日は余裕期間）' : '') + '。次は②「発注」、または③「職人を入れる」です。');
       return;
     }
     if (!drag) return;
