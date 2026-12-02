@@ -13,39 +13,81 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://tachikawa-sys.github.io/toso-kanri/">
+<meta property="og:url" content="https://tachikawa-sys.github.io/toso-kanri/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"塗装工事 総合管理システム","applicationCategory":"BusinessApplication","operatingSystem":"Web（Google スプレッドシート・Google Apps Script）","description":"小さな塗装店のための管理アプリ。職人配置ボード、工程表、見積、外注の見積依頼、発注、工事写真と黒板、完了報告書、請求。","author":{"@type":"Organization","name":"立川システム工房"}}
 </script>
 <style>
-/* トップだけ：触れるボード */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 32px;align-items:end;margin-bottom:18px}
+/* トップだけ：触れるボード＋工程表（同じ列で上下に並ぶ） */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 32px;align-items:end;margin-bottom:14px}
 .hero .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.demo{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:start}
-.pal{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px;display:flex;flex-direction:column;gap:6px;position:sticky;top:70px}
-.pal .h{font-weight:700;font-size:14px}
-.pal .m{cursor:grab;touch-action:none;user-select:none;justify-content:flex-start;font-size:13px;padding:5px 8px}
-.wb{border:2px solid var(--line);border-radius:12px;background:var(--bg);box-shadow:inset 0 0 0 6px light-dark(#f7f8fa,#171b20)}
-.wb table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13px}
-.wb th,.wb td{border:1px solid var(--line);padding:4px;height:44px;vertical-align:top}
-.wb th{background:var(--panel);font-weight:700;height:auto;text-align:center}
-.wb th.w{width:96px;text-align:left}
-.wb td.w{font-weight:700;vertical-align:middle;background:var(--panel)}
-.wb td.w small{display:block;font-weight:400;color:var(--sub);font-size:11px}
-.wb td.cell{cursor:cell}
-.wb td.over{outline:2px dashed var(--blue);outline-offset:-3px;background:light-dark(#eef4ff,#18233a)}
-.wb .m{display:flex;justify-content:space-between;font-size:12px;padding:1px 4px 1px 6px;margin-bottom:2px;overflow:hidden}
-.wb .m span{overflow:hidden;text-overflow:ellipsis}
-.wb .m button{border:0;background:transparent;color:inherit;font-size:13px;cursor:pointer;padding:0 2px;line-height:1}
+.tries{list-style:none;padding:0;margin:0 0 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tries li{border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 46px;position:relative;font-size:14px;line-height:1.55;background:var(--panel)}
+.tries li b{display:block;font-size:15px}
+.tries li::before{content:attr(data-n);position:absolute;left:12px;top:11px;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px}
+.pal{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:var(--panel);padding:10px 12px}
+.pal .h{font-weight:700;font-size:14px;margin-right:4px}
+.pal .m{cursor:grab;touch-action:none;user-select:none;font-size:15px;padding:7px 12px}
+.wb{border:1px solid var(--line);border-radius:0 0 12px 12px;background:var(--bg);overflow-x:auto}
+.wb table{border-collapse:collapse;width:100%;min-width:760px;table-layout:fixed;font-size:14px}
+.wb th,.wb td{border:1px solid var(--line);padding:4px 5px;vertical-align:top}
+.wb thead th{background:var(--panel);font-weight:700;text-align:center;padding:7px 4px;font-size:14px}
+.wb th.w{width:150px;text-align:left}
 .wb .sun{color:var(--red)}
+.wb td.w{font-weight:700;vertical-align:middle;background:var(--panel);position:sticky;left:0;z-index:2}
+.wb td.w small{display:block;font-weight:400;color:var(--sub);font-size:12px}
+.wb td.cell{height:64px;cursor:cell}
+.wb td.cell.rest{background:light-dark(#fafafa,#16191d)}
+.wb td.over{outline:3px dashed var(--blue);outline-offset:-4px;background:light-dark(#eef4ff,#18233a)}
+.wb td.cell .m{display:flex;justify-content:space-between;font-size:13px;padding:3px 4px 3px 8px;margin-bottom:3px;overflow:hidden}
+.wb td.cell .m span{overflow:hidden;text-overflow:ellipsis}
+.wb td.cell .m button{border:0;background:transparent;color:inherit;font-size:15px;cursor:pointer;padding:0 3px;line-height:1}
+.wb td.cell.two{box-shadow:inset 0 0 0 2px #f59e0b}
+.flash{animation:fl 1.2s ease-out}
+@keyframes fl{0%{background-color:rgba(255,200,0,.4)}100%{background-color:rgba(255,200,0,0)}}
+/* 工程表の部分 */
+.wb tr.gh th{background:light-dark(#e8eef7,#1d2633);text-align:left;font-size:15px;padding:8px 10px}
+.wb tr.gh th span{font-weight:400;font-size:13px;color:var(--sub);margin-left:10px}
+.wb td.gn{background:var(--panel);position:sticky;left:0;z-index:2;vertical-align:middle;font-size:13px;line-height:1.35}
+.wb td.gn .nm{font-weight:700;cursor:grab;touch-action:none;user-select:none;display:inline-block;border-radius:5px;padding:0 5px}
+.wb td.gn small{display:block;color:var(--sub);font-size:11px}
+.wb td.gn button{margin-top:3px;font-size:12px;border:1px solid var(--blue);color:var(--blue);background:var(--bg);border-radius:5px;padding:2px 7px;cursor:pointer}
+.wb td.gc{height:56px;position:relative;padding:0;cursor:crosshair;touch-action:none}
+.wb td.gc.sel{background:light-dark(#dbe7ff,#1e2d4a)}
+.gbar{position:absolute;left:0;right:0;top:12px;height:16px;background:var(--green);font-size:11px;color:#fff;font-weight:700;padding-left:4px;line-height:16px;white-space:nowrap}
+.gbar.buf{background:repeating-linear-gradient(135deg,light-dark(#f2a7b8,#7d3a50) 0 4px,transparent 4px 8px);border:1px solid light-dark(#e58aa0,#9c4a63)}
+.gbar.rest{background:light-dark(#bfe6cb,#2b4a36)}
+.gbar.first{left:3px;border-top-left-radius:4px;border-bottom-left-radius:4px}
+.gbar.last{right:3px;border-top-right-radius:4px;border-bottom-right-radius:4px}
+.gas{position:absolute;left:3px;right:3px;bottom:5px;height:5px;background:var(--blue);border-radius:2px}
+.gas i{position:absolute;right:0;top:-13px;font-style:normal;font-size:10px;color:var(--blue);font-weight:700}
+.gmiss{position:absolute;left:3px;right:3px;bottom:6px;border-bottom:3px dotted #f08c00}
+.gord{position:absolute;left:0;right:0;top:2px;height:3px;background:#8b5cf6;font-size:10px;line-height:1;color:light-dark(#6d28d9,#c4b5fd)}
+.gord b{position:absolute;left:4px;top:3px;font-weight:700;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--sub);margin:8px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:22px;height:8px;border-radius:2px}
 .dragghost{position:fixed;z-index:50;pointer-events:none;box-shadow:0 6px 16px rgba(0,0,0,.25)}
-.ask{position:fixed;z-index:60;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:12px 14px;max-width:300px;font-size:14px}
+.ask{position:fixed;z-index:60;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:12px 14px;max-width:320px;font-size:14px}
 .ask .b{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ask label{display:inline-flex;align-items:center;gap:4px;margin:3px 10px 3px 0}
 .ask button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer}
-.ask button.p{background:var(--blue);color:#fff;border-color:var(--blue)}
-.meter{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:10px;font-size:14px}
+.ask button.p,.sug button{background:var(--blue);color:#fff;border-color:var(--blue)}
+.meter{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:10px;font-size:14px;min-height:40px}
 .meter b{font-size:20px}
-.reset{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer;font-size:13px}
-@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.demo{grid-template-columns:minmax(0,1fr)}.pal{position:static;flex-direction:row;flex-wrap:wrap}.pal .h{width:100%}.wb th.w{width:64px}.wb th,.wb td{height:40px;padding:2px}.wb td.w small{display:none}}
+#msg{font-size:14px;color:var(--ink)}
+.sug{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;background:light-dark(#fff8db,#3a3112);border:1px solid light-dark(#e6c35a,#76642a);border-radius:8px;padding:5px 10px}
+.sug button{border:1px solid;border-radius:6px;padding:4px 10px;font-size:13px;cursor:pointer}
+.reset{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer;font-size:13px;margin-left:auto}
+.link4 .card h3{font-size:17px}
+.link4 .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;margin-bottom:6px}
+.tag.auto{background:light-dark(#dff3e6,#173a25);color:light-dark(#145c33,#a8e6bf)}
+.tag.btn1{background:light-dark(#dde9ff,#1a2b4d);color:light-dark(#1a4aa8,#b3cbff)}
+.sp-only{display:none}
+@media(max-width:700px){.sp-only{display:block}}
+@media(max-width:860px){.tries{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.hero .acts{justify-content:flex-start}.wb th.w{width:110px}}
 </style>
 </head>
 <body>
@@ -61,28 +103,54 @@
   <div class="hero">
     <div>
       <h1>壁のホワイトボードを、<br>そのまま画面に。</h1>
-      <p class="lead">小さな塗装店のための管理アプリです。職人の配置、工程、見積、外注、工事写真、請求までを、Google スプレッドシート1つで扱います。下のボードは触れる見本です。左の工事を、職人の日のマスへ動かしてみてください。</p>
+      <p class="lead">小さな塗装店のための管理アプリです。職人の配置、工程、見積、外注、工事写真、請求までを、Google スプレッドシート1つで扱います。下は、職人配置ボードと工程表を触れる見本です。</p>
     </div>
     <div class="acts"><a class="btn" href="faq.html#contact">お問い合わせ</a><a class="btn ghost" href="board.html">ボードの詳しい説明</a></div>
   </div>
 
-  <div class="demo" id="demo">
-    <div class="pal" id="pal" aria-label="工事の一覧（マスへ動かす）">
-      <div class="h">🧲 工事</div>
-    </div>
-    <div class="wb scroll"><table aria-label="職人配置ボードの見本">
-      <thead><tr id="dh"></tr></thead><tbody id="db"></tbody>
+  <ol class="tries" aria-label="試してみること">
+    <li data-n="1"><b>工事をボードに置く</b>上の工事をつかんで、職人の日のマスへ落とします。</li>
+    <li data-n="2"><b>工程表から職人を入れる</b>工程表の「中島様邸 屋根」の「職人を入れる」を押し、職人を選びます。</li>
+    <li data-n="3"><b>工程表の線を見る</b>ボードに人がいる日は青い線、予定なのに誰もいない日はオレンジの点線になります。</li>
+  </ol>
+
+  <p class="small sp-only">スマホでは、ボードを横にずらして見られます。パソコンの大きな画面の方が見やすくなります。</p>
+  <div id="demo">
+    <div class="pal" id="pal" aria-label="工事の一覧（マスへ動かす）"><span class="h">🧲 工事（つかんでボードへ）</span></div>
+    <div class="wb"><table aria-label="職人配置ボードと工程表の見本">
+      <thead><tr id="dh"></tr></thead>
+      <tbody id="db"></tbody>
+      <tbody><tr class="gh"><th colspan="8">📅 工程表<span>同じ日付で、ボードのすぐ下に並びます。行の上をドラッグすると帯を引けます</span></th></tr></tbody>
+      <tbody id="dg"></tbody>
     </table></div>
+    <div class="legend" aria-label="工程表の見方">
+      <span><i style="background:var(--green)"></i>作業期間</span>
+      <span><i style="background:repeating-linear-gradient(135deg,#f2a7b8 0 3px,transparent 3px 6px);border:1px solid #e58aa0"></i>余裕期間</span>
+      <span><i style="background:var(--blue);height:5px"></i>ボードに職人がいる日（人数）</span>
+      <span><i style="border-bottom:3px dotted #f08c00;height:0"></i>予定の作業日なのに、ボードに誰もいない日</span>
+      <span><i style="background:#8b5cf6;height:3px"></i>外注の作業日</span>
+    </div>
   </div>
-  <div class="meter"><span>入っている配置 <b id="cnt">0</b> 人日</span><span id="msg" class="small">工事をつかんでマスに落とすと入ります。同じ日に2つ目を入れると、入れ替えるかを聞きます。</span><button class="reset" id="reset" type="button">はじめに戻す</button></div>
-  <p class="small">これは動きの見本です（名前・工事は架空）。本物のアプリでは、配置は自動で保存され、スマホの職人さんの画面にも出ます。</p>
+  <div class="meter"><span>入っている配置 <b id="cnt">0</b> 人日</span><span id="msg"></span><button class="reset" id="reset" type="button">はじめに戻す</button></div>
+  <p class="small">これは動きの見本です（名前・工事は架空）。本物のアプリでは、配置は自動で保存され、スマホの職人さんの画面にも出ます。ボードは2週間分、工程表は契約納期・中断・材料の納品日も描けます。</p>
+</div></section>
+
+<section class="band tape"><div class="wrap">
+  <h2>ボードと工程表がつながっていると、何がよいか</h2>
+  <p>壁のホワイトボードと工程表の紙が別々だと、「工程表では明日から着工なのに、誰も入れていなかった」ということが起きます。このアプリでは、2つが同じ画面で、次のようにつながっています。</p>
+  <div class="grid2 link4">
+    <div class="card"><span class="tag auto">自動</span><h3>人の入れ忘れが、線で見える</h3><p>工程表の帯の下に、ボードに職人がいる日は青い線と人数、予定の作業日なのに誰もいない日はオレンジの点線が出ます。ボードを直すと、すぐに線も変わります。</p></div>
+    <div class="card"><span class="tag btn1">ボタン1つ</span><h3>工期の帯から、職人をまとめて入れる</h3><p>工程表で帯を引いたら、「工期をボードに反映」で職人を選ぶだけで、期間中の作業日に入ります。休みの曜日・祝日は飛ばします。</p></div>
+    <div class="card"><span class="tag btn1">ボタン1つ</span><h3>ボードで動かしたら、帯も直せる</h3><p>工事の開始日をずらすと、配置がまとめて動き、「工程表にも反映しますか？」と聞きます。押すと、帯がボードの最初の日〜最後の日に合わせて引き直されます。</p></div>
+    <div class="card"><span class="tag auto">自動</span><h3>警告板・原価・スマホにもつながる</h3><p>着工が近いのにボードに職人がいない工事は、警告板に出ます。完了のときは、ボードの配置から延べ人工を数え、原価の人件費・粗利に使います。職人さんのスマホには、ボードの今日・明日の現場が出ます。</p></div>
+  </div>
 </div></section>
 
 <section class="band tint"><div class="wrap">
   <h2>社長の頭の中とノートを、1つの画面に</h2>
   <p>引き合いから入金まで、塗装の仕事の流れに合わせて画面を作りました。必要なものだけ使えます。</p>
   <div class="grid3">
-    <div class="card"><h3><a href="board.html">職人配置ボード・工程表</a></h3><p>職人×2週間のボード。工事をドラッグで置く。工程表の帯は、余裕日や中断も描けます。天気予報も並びます。</p><a class="more" href="board.html">くわしく →</a></div>
+    <div class="card"><h3><a href="board.html">職人配置ボード・工程表</a></h3><p>職人×2週間のボード。工事をドラッグで置く。すぐ下の工程表とつながっていて、人の入れ忘れが線で分かります。天気予報も並びます。</p><a class="more" href="board.html">くわしく →</a></div>
     <div class="card"><h3><a href="estimate.html">見積・外注の見積依頼・発注</a></h3><p>前の見積やひな形から呼び出して見積書。足場などの外注には見積依頼書をメールで。回答の単価をこれまでと比べられます。</p><a class="more" href="estimate.html">くわしく →</a></div>
     <div class="card"><h3><a href="photo.html">工事写真・黒板・完了報告書</a></h3><p>スマホで撮ると工事ごとに整理。民間工事向けの黒板付き写真と、お客様に渡す完了報告書も作れます。</p><a class="more" href="photo.html">くわしく →</a></div>
     <div class="card"><h3><a href="alert.html">警告板</a></h3><p>請求の出し忘れ、発注の遅れ、写真の撮り忘れなど、見落としを工事ごとに1行で。次にすることのボタン付き。</p><a class="more" href="alert.html">くわしく →</a></div>
@@ -95,7 +163,7 @@
   <div>
     <h2>このような塗装店に向いています</h2>
     <ul class="check">
-      <li>職人さんが数人〜30人くらい。社長が現場にも出ている</li>
+      <li>職人さんが数人〜15人くらい。社長が現場にも出ている</li>
       <li>配置は壁のホワイトボードかノート。外からは見られない</li>
       <li>見積・請求はエクセルや手書き。前の見積を探すのに時間がかかる</li>
       <li>月額の費用がかかるクラウドサービスは避けたい</li>
@@ -112,7 +180,7 @@
   </div>
 </div></section>
 
-<section class="band tape"><div class="wrap cta">
+<section class="band tint"><div class="wrap cta">
   <div><h2 style="margin-bottom:.2em">まずは見本の画面でご説明します</h2><p>見本のデータを入れたアプリを、実際に触っていただけます。</p></div>
   <a class="btn green" href="faq.html#contact">お問い合わせ</a>
 </div></section>
@@ -125,65 +193,158 @@
 <script>
 {
   const W = [['石井','職長'],['小林','職人'],['斎藤','職人'],['山田','職人'],['吉田','見習い']];
-  const D = ['12/7 月','12/8 火','12/9 水','12/10 木','12/11 金','12/12 土','12/13 日'];
+  const D = ['12/9 水','12/10 木','12/11 金','12/12 土','12/13 日','12/14 月','12/15 火'];
+  const SUN = 4;
   const J = [['森田様邸','c1'],['グリーンハイツ','c2'],['中島様邸 屋根','c3'],['ひだまり店舗','c4'],['🔧 加藤様 雨戸','c5']];
-  const START = {'0|0':[0],'0|1':[0],'1|0':[0],'1|1':[0],'2|2':[1],'3|2':[1]};
-  let cells = {};
+  const G = [0, 1, 2, 3]; // 工程表に出す工事（小工事は出さない）
+  const START_CELLS = {'0|0':[0],'0|1':[0],'0|2':[0],'1|0':[0],'1|1':[0],'1|2':[0],'2|1':[1],'2|2':[1],'3|1':[1],'3|2':[1]};
+  const START_PLAN = {0:{s:0,e:2,buf:1},1:{s:1,e:5,buf:1},2:{s:3,e:5,buf:1}};
+  const ORD = {1:{d:0,t:'🧰足場 架設'}};
+  let cells = {}, plan = {}, flashK = {};
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const pal = document.getElementById('pal');
-  pal.insertAdjacentHTML('beforeend', J.map((j, i) => '<div class="m ' + j[1] + '" data-j="' + i + '" role="button" aria-label="' + esc(j[0]) + 'をマスへ動かす">' + esc(j[0]) + '</div>').join(''));
-  document.getElementById('dh').innerHTML = '<th class="w">職人</th>' + D.map((d) => '<th class="' + (/日/.test(d) ? 'sun' : '') + '">' + d + '</th>').join('');
-  function draw() {
-    document.getElementById('db').innerHTML = W.map((w, r) => '<tr><td class="w">' + w[0] + '<small>' + w[1] + '</small></td>' + D.map((d, c) =>
-      '<td class="cell" data-k="' + r + '|' + c + '">' + (cells[r + '|' + c] || []).map((j, n) => '<div class="m ' + J[j][1] + '"><span>' + esc(J[j][0]) + '</span><button type="button" data-x="' + r + '|' + c + '|' + n + '" aria-label="外す">×</button></div>').join('') + '</td>').join('') + '</tr>').join('');
-    document.getElementById('cnt').textContent = Object.values(cells).reduce((a, x) => a + x.length, 0);
+  const $ = (id) => document.getElementById(id);
+  const pal = $('pal');
+  pal.insertAdjacentHTML('beforeend', J.map((j, i) => '<span class="m ' + j[1] + '" data-j="' + i + '" role="button" aria-label="' + esc(j[0]) + 'をマスへ動かす">' + esc(j[0]) + '</span>').join(''));
+  $('dh').innerHTML = '<th class="w">職人</th>' + D.map((d, c) => '<th class="' + (c === SUN ? 'sun' : '') + '">' + d + '</th>').join('');
+  const nOn = (j, c) => W.reduce((a, w, r) => a + ((cells[r + '|' + c] || []).includes(j) ? 1 : 0), 0);
+  function drawBoard() {
+    $('db').innerHTML = W.map((w, r) => '<tr><td class="w">' + w[0] + '<small>' + w[1] + '</small></td>' + D.map((d, c) => {
+      const k = r + '|' + c, a = cells[k] || [];
+      return '<td class="cell' + (c === SUN ? ' rest' : '') + (a.length > 1 ? ' two' : '') + (flashK[k] ? ' flash' : '') + '" data-k="' + k + '">' +
+        a.map((j, n) => '<div class="m ' + J[j][1] + '"><span>' + esc(J[j][0]) + '</span><button type="button" data-x="' + k + '|' + n + '" aria-label="外す">×</button></div>').join('') + '</td>';
+    }).join('') + '</tr>').join('');
+    $('cnt').textContent = Object.values(cells).reduce((a, x) => a + x.length, 0);
   }
-  function reset() { cells = JSON.parse(JSON.stringify(START)); draw(); say('工事をつかんでマスに落とすと入ります。同じ日に2つ目を入れると、入れ替えるかを聞きます。'); }
-  const say = (t) => { document.getElementById('msg').textContent = t; };
-  document.getElementById('reset').onclick = reset;
-  document.getElementById('db').addEventListener('click', (e) => {
+  function drawGantt() {
+    $('dg').innerHTML = G.map((j) => {
+      const p = plan[j];
+      const sub = p ? D[p.s].split(' ')[0] + '〜' + D[Math.min(6, p.e + p.buf)].split(' ')[0] : '帯なし';
+      let row = '<tr><td class="gn"><span class="nm ' + J[j][1] + '" data-gj="' + j + '" title="つかんでボードのマスへ動かせます">' + esc(J[j][0]) + '</span><small>' + sub + '</small>' +
+        (p ? '<button type="button" data-in="' + j + '">職人を入れる</button>' : '') + '</td>';
+      D.forEach((d, c) => {
+        let inner = '';
+        const n = nOn(j, c);
+        if (p) {
+          const work = c >= p.s && c <= p.e, buf = c > p.e && c <= p.e + p.buf;
+          if (work || buf) {
+            const cls = ['gbar', buf ? 'buf' : ''];
+            if (work && c === SUN && !n) cls.push('rest');
+            if (c === p.s) cls.push('first');
+            if (c === p.e + p.buf || (c === p.e && !p.buf)) cls.push('last');
+            inner += '<span class="' + cls.join(' ') + '">' + (c === p.s ? '着工' : '') + '</span>';
+          }
+          if (!n && work && c !== SUN) inner += '<span class="gmiss" title="予定の作業日ですが、ボードに職人がいません"></span>';
+        }
+        if (n) inner += '<span class="gas" title="ボード：' + n + '人"><i>' + n + '人</i></span>';
+        if (ORD[j] && ORD[j].d === c) inner += '<span class="gord"><b>' + ORD[j].t + '</b></span>';
+        row += '<td class="gc" data-gj="' + j + '" data-c="' + c + '">' + inner + '</td>';
+      });
+      return row + '</tr>';
+    }).join('');
+  }
+  function draw() { drawBoard(); drawGantt(); flashK = {}; }
+  const say = (t, sug) => { $('msg').innerHTML = sug ? '<span class="sug">' + esc(t) + '<button type="button" id="sync">工程表に反映</button></span>' : esc(t); if (sug) $('sync').onclick = sug; };
+  function reset() { cells = JSON.parse(JSON.stringify(START_CELLS)); plan = JSON.parse(JSON.stringify(START_PLAN)); closeAsk(); draw(); say('グリーンハイツの土曜・月曜と、中島様邸 屋根には、まだ誰も入っていません（工程表のオレンジの点線）。'); }
+  $('reset').onclick = reset;
+  // ボードの配置が帯の外にはみ出したら、工程表の帯を合わせるか聞く（本物のアプリと同じ流れ）
+  function checkSync(j) {
+    if (!G.includes(j)) return false;
+    const days = D.map((d, c) => c).filter((c) => nOn(j, c));
+    if (!days.length) return false;
+    const p = plan[j], lo = days[0], hi = days[days.length - 1];
+    if (p && lo >= p.s && hi <= p.e + p.buf) return false;
+    say('「' + J[j][0] + '」の配置が工程表の帯の外にあります。工程表の帯にも反映しますか？', () => {
+      plan[j] = { s: lo, e: hi, buf: hi < 6 ? 1 : 0 };
+      draw(); say('帯をボードの最初の日〜最後の日に合わせて引き直しました（後ろに余裕日1日）。');
+    });
+    return true;
+  }
+  $('db').addEventListener('click', (e) => {
     const b = e.target.closest('[data-x]'); if (!b) return;
-    const [r, c, n] = b.dataset.x.split('|'); cells[r + '|' + c].splice(Number(n), 1); draw(); say('外しました。');
+    const [r, c, n] = b.dataset.x.split('|'); const k = r + '|' + c;
+    const j = cells[k][Number(n)]; cells[k].splice(Number(n), 1); draw();
+    say(G.includes(j) && plan[j] && Number(c) >= plan[j].s && Number(c) <= plan[j].e && Number(c) !== SUN && !nOn(j, Number(c)) ? '外しました。工程表のその日に、オレンジの点線（誰もいない日）が出ました。' : '外しました。');
   });
-  let drag = null, askBox = null;
+  let askBox = null;
   function closeAsk() { if (askBox) { askBox.remove(); askBox = null; } }
+  function place(x, y, html) {
+    closeAsk(); askBox = document.createElement('div'); askBox.className = 'ask'; askBox.innerHTML = html;
+    askBox.style.left = Math.max(8, Math.min(x, innerWidth - 330)) + 'px'; askBox.style.top = Math.max(8, Math.min(y, innerHeight - 200)) + 'px';
+    document.body.appendChild(askBox); return askBox;
+  }
   function put(k, j, x, y) {
     const now = cells[k] || [];
+    const [r, c] = k.split('|').map(Number);
+    const done = (t) => { flashK[k] = 1; draw(); if (!checkSync(j)) say(t); };
     if (now.includes(j)) { say('もう入っています。'); return; }
-    if (!now.length) { cells[k] = [j]; draw(); say(W[k.split('|')[0]][0] + 'さんの ' + D[k.split('|')[1]] + ' に「' + J[j][0] + '」を入れました。'); return; }
-    closeAsk();
-    askBox = document.createElement('div'); askBox.className = 'ask';
-    askBox.innerHTML = '<b>' + W[k.split('|')[0]][0] + 'さんの ' + D[k.split('|')[1]] + '</b> には、もう「' + esc(J[now[0]][0]) + '」が入っています。<div class="b"><button class="p" data-a="r">入れ替える</button><button data-a="b">2つとも（午前・午後）</button><button data-a="n">やめる</button></div>';
-    askBox.style.left = Math.max(8, Math.min(x, innerWidth - 310)) + 'px'; askBox.style.top = Math.max(8, Math.min(y, innerHeight - 140)) + 'px';
-    document.body.appendChild(askBox);
-    askBox.onclick = (e) => {
+    if (!now.length) { cells[k] = [j]; done(W[r][0] + 'さんの ' + D[c] + ' に「' + J[j][0] + '」を入れました。' + (G.includes(j) ? '工程表のその日に青い線が付きます。' : '')); return; }
+    const box = place(x, y, '<b>' + W[r][0] + 'さんの ' + D[c] + '</b> には、もう「' + esc(J[now[0]][0]) + '」が入っています。<div class="b"><button class="p" data-a="r">入れ替える</button><button data-a="b">2つとも（午前・午後）</button><button data-a="n">やめる</button></div>');
+    box.onclick = (e) => {
       const a = e.target.dataset.a; if (!a) return;
-      if (a === 'r') { cells[k] = [j]; say('入れ替えました。'); }
-      if (a === 'b') { cells[k] = now.concat(j); say('2つ入れました。職人名の右上に「2件」の印が付きます（本物のアプリ）。'); }
+      closeAsk();
+      if (a === 'r') { cells[k] = [j]; done('入れ替えました。'); }
+      if (a === 'b') { cells[k] = now.concat(j); done('2つ入れました。マスがオレンジの枠になります（本物のアプリでは職人名の右上にも印）。'); }
       if (a === 'n') say('やめました。');
-      closeAsk(); draw();
     };
   }
-  pal.addEventListener('pointerdown', (e) => {
-    const m = e.target.closest('.m[data-j]'); if (!m) return;
-    e.preventDefault(); closeAsk();
-    const g = m.cloneNode(true); g.classList.add('dragghost'); document.body.appendChild(g);
-    drag = { j: Number(m.dataset.j), g: g };
-    move(e);
+  // 工程表の「職人を入れる」＝本物のアプリの「工期をボードに反映」
+  $('dg').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-in]'); if (!b) return;
+    const j = Number(b.dataset.in), p = plan[j], rc = b.getBoundingClientRect();
+    const box = place(rc.left, rc.bottom + 6, '<b>「' + esc(J[j][0]) + '」</b>の工期（' + D[p.s] + '〜' + D[Math.min(6, p.e + p.buf)] + '）に入れる職人を選んでください。日曜は飛ばします。<div>' +
+      W.map((w, r) => '<label><input type="checkbox" value="' + r + '"' + (r === 3 || r === 4 ? ' checked' : '') + '>' + w[0] + '</label>').join('') + '</div><div class="b"><button class="p" data-a="go">ボードに入れる</button><button data-a="n">やめる</button></div>');
+    box.onclick = (ev) => {
+      const a = ev.target.dataset.a; if (!a) return;
+      if (a === 'n') { closeAsk(); return; }
+      const rs = [...box.querySelectorAll('input:checked')].map((i) => Number(i.value));
+      if (!rs.length) { say('職人を選んでください。'); return; }
+      closeAsk();
+      let n = 0, two = 0;
+      rs.forEach((r) => { for (let c = p.s; c <= Math.min(6, p.e + p.buf); c++) { if (c === SUN) continue; const k = r + '|' + c; const a0 = cells[k] || []; if (a0.includes(j)) continue; if (a0.length) two++; cells[k] = a0.concat(j); flashK[k] = 1; n++; } });
+      draw(); say(rs.map((r) => W[r][0]).join('・') + 'さんを ' + n + '日分入れました。' + (two ? '別の工事と重なった ' + two + 'マスはオレンジの枠です。' : '') + '工程表の点線が青い線に変わりました。');
+    };
   });
-  function cellAt(x, y) { const el = document.elementFromPoint(x, y); return el && el.closest('td.cell'); }
+  // つかむ：上の工事の一覧、または工程表の工事名
+  let drag = null, gsel = null;
+  function startDrag(e, j, src) {
+    e.preventDefault(); closeAsk();
+    const g = src.cloneNode(true); g.className = 'm ' + J[j][1] + ' dragghost'; g.textContent = J[j][0]; document.body.appendChild(g);
+    drag = { j: j, g: g }; move(e);
+  }
+  pal.addEventListener('pointerdown', (e) => { const m = e.target.closest('.m[data-j]'); if (m) startDrag(e, Number(m.dataset.j), m); });
+  $('dg').addEventListener('pointerdown', (e) => {
+    const nm = e.target.closest('.nm[data-gj]'); if (nm) { startDrag(e, Number(nm.dataset.gj), nm); return; }
+    const td = e.target.closest('td.gc'); if (!td) return;
+    e.preventDefault(); closeAsk();
+    gsel = { j: Number(td.dataset.gj), a: Number(td.dataset.c), z: Number(td.dataset.c) }; markSel();
+  });
+  function markSel() {
+    document.querySelectorAll('td.gc.sel').forEach((t) => t.classList.remove('sel'));
+    if (!gsel) return;
+    const lo = Math.min(gsel.a, gsel.z), hi = Math.max(gsel.a, gsel.z);
+    document.querySelectorAll('td.gc[data-gj="' + gsel.j + '"]').forEach((t) => { const c = Number(t.dataset.c); if (c >= lo && c <= hi) t.classList.add('sel'); });
+  }
+  function at(x, y, sel) { const el = document.elementFromPoint(x, y); return el && el.closest(sel); }
   function move(e) {
+    if (gsel) { const td = at(e.clientX, e.clientY, 'td.gc'); if (td && Number(td.dataset.gj) === gsel.j) { gsel.z = Number(td.dataset.c); markSel(); } return; }
     if (!drag) return;
     drag.g.style.left = (e.clientX + 6) + 'px'; drag.g.style.top = (e.clientY + 6) + 'px';
     document.querySelectorAll('td.over').forEach((t) => t.classList.remove('over'));
-    const td = cellAt(e.clientX, e.clientY); if (td) td.classList.add('over');
+    const td = at(e.clientX, e.clientY, 'td.cell'); if (td) td.classList.add('over');
   }
   addEventListener('pointermove', move);
   addEventListener('pointerup', (e) => {
+    if (gsel) {
+      const s = gsel; gsel = null; markSel();
+      const lo = Math.min(s.a, s.z), hi = Math.max(s.a, s.z), len = hi - lo + 1;
+      plan[s.j] = { s: lo, e: len >= 3 ? hi - 1 : hi, buf: len >= 3 ? 1 : 0 };
+      draw(); say('「' + J[s.j][0] + '」の帯を引きました' + (len >= 3 ? '（後ろの1日は余裕期間）' : '') + '。「職人を入れる」でボードに入れられます。');
+      return;
+    }
     if (!drag) return;
     const d = drag; drag = null; d.g.remove();
     document.querySelectorAll('td.over').forEach((t) => t.classList.remove('over'));
-    const td = cellAt(e.clientX, e.clientY);
+    const td = at(e.clientX, e.clientY, 'td.cell');
     if (td) put(td.dataset.k, d.j, e.clientX, e.clientY);
   });
   reset();

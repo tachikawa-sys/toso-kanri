@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 「https://（サイトのアドレス）/」を、公開したサイトのアドレスに置き換えてください -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://（サイトのアドレス）/index.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://（サイトのアドレス）/board.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://（サイトのアドレス）/estimate.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://（サイトのアドレス）/photo.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://（サイトのアドレス）/alert.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://（サイトのアドレス）/faq.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://tachikawa-sys.github.io/toso-kanri/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://tachikawa-sys.github.io/toso-kanri/board.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://tachikawa-sys.github.io/toso-kanri/estimate.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://tachikawa-sys.github.io/toso-kanri/photo.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://tachikawa-sys.github.io/toso-kanri/alert.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://tachikawa-sys.github.io/toso-kanri/faq.html</loc><lastmod>2026-12-01</lastmod></url>
 </urlset>
