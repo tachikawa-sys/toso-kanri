@@ -158,9 +158,16 @@
   <div class="grid2 link4">
     <div class="card"><span class="tag auto">自動</span><h3>人の入れ忘れが、線で見える</h3><p>ボードの上に工程表が並び、帯の下に、ボードに職人がいる日は青い線（マウスを当てると人数）、予定の作業日なのに誰もいない日はオレンジの点線が出ます。ボードを直すと、すぐに線も変わります。</p></div>
     <div class="card"><span class="tag btn1">ボタン1つ</span><h3>工期の帯から、職人をまとめて入れる</h3><p>工程表に工期を決めたら、仕様パネルの「工期をボードに反映」で職人を選ぶだけで、期間中の作業日に入ります。休みの曜日・祝日は飛ばします。</p></div>
-    <div class="card"><span class="tag btn1">ボタン1つ</span><h3>ボードで動かしたら、帯も直せる</h3><p>工事の開始日をずらすと、配置がまとめて動き、「工程表にも反映しますか？」と聞きます。押すと、帯がボードの最初の日〜最後の日に合わせて引き直されます。</p></div>
+    <div class="card"><span class="tag btn1">ボタン1つ</span><h3>ボードを動かしたら、帯も直せる</h3><p>仕様パネルで工事の開始日や最終日を変える、職人を入れ替える・外すと、配置がまとめて動き、「工程表の帯にも反映しますか？」と聞きます。押すと、変更前・変更後を見せて確かめたうえで、帯をボードの最初の日〜最後の日に合わせて引き直します（長い空きは「中断」として帯を分けます）。ボードでマグネットを1つずつ動かしたあとは、仕様パネルの「工程表に反映」ボタンで同じことができます。</p></div>
     <div class="card"><span class="tag auto">自動</span><h3>警告板・原価・スマホにもつながる</h3><p>着工が近いのにボードに職人がいない工事は、警告板に出ます。完了のときは、ボードの配置から延べ人工を数え、原価の人件費・粗利に使います。職人さんのスマホには、ボードの今日・明日の現場が出ます。</p></div>
   </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>警告板：「何が抜けてる？」「どこで直す？」が、ひと目で分かる</h2>
+  <p style="max-width:none">工事ごとに、<b>見積 → 受注 → 工事 → 完了 → 請求 → 送付 → 入金</b>のどこまで来ているかが青で光り、抜けていることが赤・黄で出ます。直し方の道順も書いてあって、「→」を押せばその画面にそのまま飛べます。アプリに慣れていない方でも迷いません。下の見本で押してみてください。</p>
+  <div data-alert-demo data-limit="5"></div>
+  <p><a class="more" href="alert.html">警告板をくわしく見る（全部の行・色の意味）→</a></p>
 </div></section>
 
 <section class="band tint"><div class="wrap">
@@ -170,7 +177,7 @@
     <div class="card"><h3><a href="board.html">職人配置ボード・工程表</a></h3><p>職人×2週間のボード。工事をドラッグで置く。すぐ上の工程表とつながっていて、人の入れ忘れが線で分かります。天気予報も並びます。</p><a class="more" href="board.html">くわしく →</a></div>
     <div class="card"><h3><a href="estimate.html">見積・外注の見積依頼・発注</a></h3><p>前の見積やひな形から呼び出して見積書。足場などの外注には見積依頼書をメールで。回答の単価をこれまでと比べられます。</p><a class="more" href="estimate.html">くわしく →</a></div>
     <div class="card"><h3><a href="photo.html">工事写真・黒板・完了報告書</a></h3><p>スマホで撮ると工事ごとに整理。民間工事向けの黒板付き写真と、お客様に渡す完了報告書も作れます。</p><a class="more" href="photo.html">くわしく →</a></div>
-    <div class="card"><h3><a href="alert.html">警告板</a></h3><p>請求の出し忘れ、発注の遅れ、写真の撮り忘れなど、見落としを工事ごとに1行で。次にすることのボタン付き。</p><a class="more" href="alert.html">くわしく →</a></div>
+    <div class="card"><h3><a href="alert.html">警告板</a></h3><p>請求の出し忘れ、発注の遅れ、写真の撮り忘れ…。どこで止まっているかと直し方の道順が出て、押せばその画面へ。</p><a class="more" href="alert.html">くわしく →</a></div>
     <div class="card"><h3>請求・入金・経理連絡</h3><p>完了した工事から請求書。送付・入金の記録、奥さまなど経理の方への連絡もアプリから。</p><a class="more" href="faq.html">料金・導入 →</a></div>
     <div class="card"><h3>スマホの職人さん画面</h3><p>今日・明日の現場、住所の地図、仕様、写真の撮影。暗証番号で入り、見せたくない所は権限で隠せます。</p><a class="more" href="photo.html">くわしく →</a></div>
   </div>
@@ -266,7 +273,7 @@
     }).join('');
   }
   function draw() { drawBoard(); drawOrd(); drawGantt(); flashK = {}; }
-  const say = (t, sug) => { $('msg').innerHTML = sug ? '<span class="sug">' + esc(t) + '<button type="button" id="sync">工程表に反映</button></span>' : esc(t); if (sug) $('sync').onclick = sug; };
+  const say = (t, sug) => { $('msg').innerHTML = sug ? '<span class="sug">' + esc(t) + '<button type="button" id="sync">工程表に反映（見本）</button></span>' : esc(t); if (sug) $('sync').onclick = sug; };
   function reset() { cells = JSON.parse(JSON.stringify(START_CELLS)); plan = JSON.parse(JSON.stringify(START_PLAN)); ORD = JSON.parse(JSON.stringify(START_ORD)); closeAsk(); draw(); say('「ひだまり店舗」はまだ工期が決まっていません。①の工程表に工期を引くところから試してください。'); }
   $('reset').onclick = reset;
   // ボードの配置が帯の外にはみ出したら、工程表の帯を合わせるか聞く（本物のアプリと同じ流れ）
@@ -276,7 +283,7 @@
     if (!days.length) return false;
     const p = plan[j], lo = days[0], hi = days[days.length - 1];
     if (p && lo >= p.s && hi <= p.e + p.buf) return false;
-    say('「' + J[j][0] + '」の配置が工程表の帯の外にあります。工程表の帯にも反映しますか？', () => {
+    say('「' + J[j][0] + '」を帯の外に置きました。実際のアプリでは、仕様パネルの「工程表に反映」で帯を合わせます。', () => {
       plan[j] = { s: lo, e: hi, buf: hi < 6 ? 1 : 0 };
       draw(); say('帯をボードの最初の日〜最後の日に合わせて引き直しました（後ろに余裕日1日）。');
     });
@@ -385,5 +392,6 @@
   reset();
 }
 </script>
+<script src="alert-demo.js"></script>
 </body>
 </html>
